@@ -11,7 +11,7 @@ The goal of this project is to predict customer churn for a telecommunications c
 * **Total Features:** 20 predictor features + 1 target (`Churn`)
 
 ## c. GitHub Repository Link
-[Your GitHub Repo Link Will Go Here]
+https://github.com/2025ad05051-aman-gupta/ml-assignment-2
 
 ## d. Models Used & Performance Metrics
 
