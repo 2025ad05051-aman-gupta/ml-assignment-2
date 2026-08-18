@@ -18,11 +18,29 @@ st.set_page_config(
 )
 
 st.title("📊 Machine Learning Classification & Model Evaluation App")
-st.markdown("### Work Integrated Learning Programmes - BITS Pilani (ML Assignment 2)")
+st.markdown("### By- Aman Gupta (2025ad05051) WILP - BITS Pilani (ML Assignment 2)")
 
-st.sidebar.header("1. Upload Test Dataset")
-uploaded_file = st.sidebar.file_uploader("Upload test_data.csv", type=["csv"])
+# Sidebar - Data Source Selection
+st.sidebar.header("1. Select Test Data Source")
+data_source = st.sidebar.radio(
+    "Choose Data Source:",
+    ("Use Pre-loaded test_data.csv", "Upload Custom CSV File")
+)
 
+df = None
+
+if data_source == "Use Pre-loaded test_data.csv":
+    if os.path.exists("test_data.csv"):
+        df = pd.read_csv("test_data.csv")
+        st.sidebar.success("Loaded default test_data.csv successfully!")
+    else:
+        st.sidebar.error("Default `test_data.csv` file not found in repository.")
+else:
+    uploaded_file = st.sidebar.file_uploader("Upload CSV test data", type=["csv"])
+    if uploaded_file is not None:
+        df = pd.read_csv(uploaded_file)
+
+# Sidebar - Model Selection
 st.sidebar.header("2. Select Model")
 model_choice = st.sidebar.selectbox(
     "Choose Classification Model:",
@@ -36,8 +54,7 @@ model_choice = st.sidebar.selectbox(
     )
 )
 
-if uploaded_file is not None:
-    df = pd.read_csv(uploaded_file)
+if df is not None:
     st.subheader("📋 Test Dataset Preview")
     st.dataframe(df.head())
     
@@ -98,4 +115,4 @@ if uploaded_file is not None:
                 report_df = pd.DataFrame(report_dict).transpose()
                 st.dataframe(report_df.style.highlight_max(axis=0))
 else:
-    st.info("👆 Upload `test_data.csv` using the sidebar to run model evaluations.")
+    st.info("👈 Please select 'Use Pre-loaded test_data.csv' or upload a CSV file using the sidebar to run predictions.")
